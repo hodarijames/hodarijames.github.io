@@ -269,3 +269,13 @@ details.more[open]>summary{margin-bottom:8px}
   .rrow .aud{text-align:left}
   .pi>img{width:150px;height:150px;flex-basis:150px}
 }
+
+/* round 3: shorter banner on inside pages, larger spectrum labels, two links on question cards */
+.hero-art{height:clamp(84px,10.5vw,150px)}
+.ruler{height:66px}
+.tlab{font-size:14.5px;top:41px}
+.tlab.t{top:-1px}
+.q-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0}
+.q-links a{font-weight:600;font-size:15.5px}
+.f-text .f-link{display:inline-block;margin:2px 0 4px}
+@media (max-width:600px){.tlab{font-size:13px}}
