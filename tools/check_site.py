@@ -9,7 +9,8 @@ from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html','home.html','research.html','people.html',
-         'publications.html','posters.html','resources.html','library.html','404.html']
+         'publications.html','posters.html','resources.html','library.html','404.html',
+         'opportunities.html']
 problems, notes = [], []
 
 def flag(page, msg): problems.append(f"{page}: {msg}")
