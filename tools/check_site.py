@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html','home.html','research.html','people.html',
          'publications.html','posters.html','resources.html','library.html','404.html',
-         'opportunities.html','islands-spring-application.html']
+         'opportunities.html']
 problems, notes = [], []
 
 def flag(page, msg): problems.append(f"{page}: {msg}")
@@ -85,7 +85,7 @@ for page in PAGES:
 
 # ---- 6. share metadata present -----------------------------------------
 NEEDS_META = ['index.html','home.html','research.html','people.html',
-              'publications.html','resources.html','islands-spring-application.html']
+              'publications.html','resources.html']
 for page in NEEDS_META:
     f = ROOT/page
     if not f.exists(): continue
