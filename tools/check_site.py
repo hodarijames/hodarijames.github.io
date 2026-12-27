@@ -96,9 +96,10 @@ for page in NEEDS_META:
         if needle not in txt: flag(page, f"missing {label}")
 
 # ---- 7. gated material must not appear ---------------------------------
+# COMPASS is public since the Notice of Award (Sept 2026) and is named on
+# people.html, so it is no longer gated. The pre-award number must never appear.
 GATED = {
-    r'COMPASS': 'COMPASS award is embargoed until the Notice of Award',
-    r'80NSSC26K1248': 'grant number is embargoed until the Notice of Award',
+    r'80NSSC26K1248': 'old pre-award number; the award number is 80NSSC26K1413',
     r'NRB\s*19770816B': 'Wow! repetition is embargoed until Méndez et al. is public',
     r'horn ambiguity': 'Wow! repetition is embargoed until Méndez et al. is public',
 }
@@ -107,7 +108,21 @@ for page in PAGES:
     if not f.exists(): continue
     txt = f.read_text(encoding='utf-8', errors='replace')
     for bad, why in GATED.items():
-        if re.search(bad, txt, re.I): flag(page, f"EMBARGOED: {why}")
+        if re.search(bad, txt, re.I): flag(page, f"GATED: {why}")
+
+# ---- 8. dated items to take down ---------------------------------------
+import datetime
+DATED = [  # (last day it is true, text that should come down after it)
+    (datetime.date(2027, 1, 15), 'Applications are due January 15'),
+    (datetime.date(2027, 1, 15), 'Due January 15, 2027'),
+]
+for page in PAGES:
+    f = ROOT/page
+    if not f.exists(): continue
+    txt = f.read_text(encoding='utf-8', errors='replace')
+    for last, needle in DATED:
+        if needle in txt and datetime.date.today() > last:
+            note(page, f"'{needle}' has passed; take it down")
 
 # ---- report -------------------------------------------------------------
 if notes:
